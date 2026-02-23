@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrimeRide Nigeria — Premium Automobile Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0A0A0A;
+    --deep: #111111;
+    --card: #161616;
+    --border: #2a2a2a;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dim: rgba(201,168,76,0.15);
+    --white: #F5F0E8;
+    --muted: #888;
+    --red: #C0392B;
+    --green: #27AE60;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1), opacity 0.3s;
+    opacity: 0.5;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+    backdrop-filter: blur(10px);
+    transition: background 0.3s;
+  }
+  nav.scrolled { background: rgba(10,10,10,0.98); border-bottom: 1px solid var(--border); }
+
+  .logo {
+    display: flex; align-items: center; gap: 0.75rem;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700; color: #000;
+    flex-shrink: 0;
+  }
+  .logo-text { line-height: 1.1; }
+  .logo-text .brand { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--white); letter-spacing: 0.02em; }
+  .logo-text .tagline { font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; }
+
+  .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.05em; transition: color 0.2s; font-weight: 400; }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold); color: #000;
+    padding: 0.55rem 1.4rem; border: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: none; transition: background 0.2s, transform 0.2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden;
+    padding: 0 4rem 6rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(160deg, transparent 50%, rgba(201,168,76,0.04) 100%),
+      linear-gradient(to bottom, transparent 40%, rgba(10,10,10,0.95) 90%),
+      radial-gradient(ellipse 120% 80% at 70% 40%, #1a1208 0%, #0a0a0a 60%);
+  }
+
+  /* Animated grid */
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: gridDrift 20s linear infinite;
+  }
+  @keyframes gridDrift { from { transform: translateY(0); } to { transform: translateY(80px); } }
+
+  /* Big car silhouette SVG placeholder */
+  .hero-car {
+    position: absolute; right: -2%; top: 50%; transform: translateY(-50%);
+    width: 65%; opacity: 0.9;
+    animation: carFloat 6s ease-in-out infinite;
+  }
+  @keyframes carFloat {
+    0%, 100% { transform: translateY(-50%) translateX(0); }
+    50% { transform: translateY(-52%) translateX(-8px); }
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 600px; }
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 40px; height: 1px; background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+
+  .hero-sub {
+    font-size: 1rem; line-height: 1.7; color: var(--muted);
+    max-width: 420px; margin-bottom: 2.5rem;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: #000;
+    padding: 0.9rem 2.2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    border: none; cursor: none;
+    transition: all 0.25s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.3); }
+
+  .btn-ghost {
+    background: transparent; color: var(--white);
+    padding: 0.9rem 2.2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    border: 1px solid var(--border); cursor: none;
+    transition: all 0.25s; text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    position: absolute; right: 4rem; bottom: 6rem; z-index: 2;
+    display: flex; gap: 3rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--gold); line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.3rem; display: block;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--deep);
+    overflow: hidden; padding: 1rem 0;
+  }
+  .marquee-track {
+    display: flex; gap: 4rem;
+    white-space: nowrap;
+    animation: marquee 30s linear infinite;
+    width: max-content;
+  }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); display: flex; align-items: center; gap: 2rem;
+  }
+  .marquee-item::after { content: '✦'; color: var(--gold); font-size: 0.6rem; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 7rem 4rem; }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700; line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── SEARCH / FILTER ── */
+  .filter-section {
+    background: var(--deep);
+    padding: 3rem 4rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .filter-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end; }
+  .filter-group { display: flex; flex-direction: column; gap: 0.4rem; flex: 1; min-width: 160px; }
+  .filter-group label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .filter-group select, .filter-group input {
+    background: #1c1c1c; border: 1px solid var(--border);
+    color: var(--white); padding: 0.75rem 1rem;
+    font-family: 'Barlow', sans-serif; font-size: 0.85rem;
+    outline: none; cursor: none; appearance: none;
+    transition: border-color 0.2s;
+  }
+  .filter-group select:focus, .filter-group input:focus { border-color: var(--gold); }
+  .filter-btn {
+    background: var(--gold); color: #000;
+    padding: 0.75rem 2rem; border: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: none; transition: background 0.2s; white-space: nowrap;
+  }
+  .filter-btn:hover { background: var(--gold-light); }
+
+  /* ── CAR GRID ── */
+  .cars-section { background: var(--black); }
+  .cars-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+  .cars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+  }
+
+  .car-card {
+    background: var(--card);
+    cursor: none;
+    position: relative; overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);
+    border: 1px solid transparent;
+  }
+  .car-card:hover { transform: translateY(-6px); border-color: var(--gold); z-index: 2; }
+
+  .car-img {
+    height: 210px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #111 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .car-img svg { width: 80%; opacity: 0.85; transition: transform 0.5s ease; }
+  .car-card:hover .car-img svg { transform: scale(1.04) translateX(4px); }
+
+  .car-badge {
+    position: absolute; top: 1rem; left: 1rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+  }
+  .badge-new { background: var(--gold); color: #000; }
+  .badge-hot { background: var(--red); color: #fff; }
+  .badge-certified { background: #1a3a2a; color: var(--green); border: 1px solid var(--green); }
+
+  .car-body { padding: 1.4rem; }
+  .car-make {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.3rem;
+  }
+  .car-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700; margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+  .car-specs {
+    display: flex; gap: 1.2rem; margin-bottom: 1.2rem; flex-wrap: wrap;
+  }
+  .spec {
+    display: flex; flex-direction: column; gap: 0.1rem;
+  }
+  .spec-val {
+    font-size: 0.85rem; font-weight: 500; color: var(--white);
+  }
+  .spec-key {
+    font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .car-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border); padding-top: 1.2rem; margin-top: 1rem;
+  }
+  .car-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; color: var(--gold);
+    line-height: 1;
+  }
+  .car-price small {
+    display: block; font-family: 'Barlow', sans-serif;
+    font-size: 0.65rem; color: var(--muted); font-weight: 300;
+    margin-top: 0.2rem;
+  }
+  .card-btn {
+    background: transparent; border: 1px solid var(--border);
+    color: var(--white); padding: 0.55rem 1.1rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: none; transition: all 0.2s;
+  }
+  .card-btn:hover { background: var(--gold); border-color: var(--gold); color: #000; }
+
+  /* Featured tag strip */
+  .car-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+  }
+
+  /* ── WHY SECTION ── */
+  .why-section { background: var(--deep); }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+    margin-top: 4rem;
+  }
+  .why-features { display: flex; flex-direction: column; gap: 2rem; }
+  .feature-item {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    padding: 1.5rem; border: 1px solid var(--border);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .feature-item:hover { border-color: var(--gold); background: var(--gold-dim); }
+  .feature-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border: 1px solid var(--gold); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .feature-text h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: 0.04em;
+    margin-bottom: 0.35rem; text-transform: uppercase;
+  }
+  .feature-text p { font-size: 0.85rem; line-height: 1.6; color: var(--muted); }
+
+  .why-visual {
+    position: relative; height: 500px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .why-bg-circle {
+    position: absolute; width: 360px; height: 360px;
+    border-radius: 50%; border: 1px solid var(--border);
+  }
+  .why-bg-circle:nth-child(2) { width: 460px; height: 460px; border-color: rgba(201,168,76,0.1); animation: spin 20s linear infinite; }
+  .why-bg-circle:nth-child(2)::after {
+    content: ''; position: absolute; width: 8px; height: 8px;
+    background: var(--gold); border-radius: 50%;
+    top: -4px; left: 50%; transform: translateX(-50%);
+  }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .why-center-text {
+    position: relative; z-index: 2; text-align: center;
+  }
+  .why-center-text .big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; font-weight: 900; color: var(--gold);
+    line-height: 1; display: block;
+  }
+  .why-center-text p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.5rem;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section { background: var(--black); overflow: hidden; }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border); margin-top: 3rem;
+  }
+  .testimonial {
+    background: var(--card); padding: 2.5rem;
+    transition: background 0.3s;
+  }
+  .testimonial:hover { background: #1c1c1c; }
+  .testimonial-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; color: var(--gold); line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .testimonial p {
+    font-size: 0.9rem; line-height: 1.75; color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+  .author-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--gold-dim); border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: var(--gold); font-weight: 700;
+  }
+  .author-info .name { font-weight: 600; font-size: 0.9rem; }
+  .author-info .role { font-size: 0.75rem; color: var(--muted); margin-top: 0.1rem; }
+  .stars { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a1205 50%, #0d0d0d 100%);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: 'PRIMERIDE'; position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 12rem; font-weight: 900; color: rgba(201,168,76,0.04);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    pointer-events: none; white-space: nowrap; letter-spacing: -0.03em;
+  }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900; margin-bottom: 1rem; position: relative;
+  }
+  .cta-section p {
+    font-size: 1rem; color: var(--muted); max-width: 500px;
+    margin: 0 auto 2.5rem; line-height: 1.7; position: relative;
+  }
+  .cta-actions { display: flex; justify-content: center; gap: 1rem; position: relative; flex-wrap: wrap; }
+
+  /* ── CONTACT / FOOTER ── */
+  .contact-section { background: var(--deep); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr;
+    gap: 5rem; margin-top: 3rem;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+  .contact-item h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .contact-item p, .contact-item a {
+    color: var(--muted); font-size: 0.9rem; line-height: 1.6;
+    text-decoration: none; display: block;
+    transition: color 0.2s;
+  }
+  .contact-item a:hover { color: var(--gold); }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .contact-form input, .contact-form select, .contact-form textarea {
+    background: #1a1a1a; border: 1px solid var(--border);
+    color: var(--white); padding: 0.85rem 1rem;
+    font-family: 'Barlow', sans-serif; font-size: 0.85rem;
+    outline: none; transition: border-color 0.2s; resize: none; width: 100%;
+  }
+  .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+    border-color: var(--gold);
+  }
+  .contact-form input::placeholder, .contact-form textarea::placeholder {
+    color: #555;
+  }
+  .submit-btn {
+    background: var(--gold); color: #000;
+    padding: 1rem; border: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: none; transition: background 0.2s; width: 100%;
+  }
+  .submit-btn:hover { background: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050505; padding: 3rem 4rem;
+    border-top: 1px solid var(--border);
+  }
+  .footer-inner {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
+    gap: 2rem;
+  }
+  .footer-copy { font-size: 0.8rem; color: var(--muted); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.75rem; letter-spacing: 0.05em;
+    color: var(--muted); text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-social { display: flex; gap: 1rem; }
+  .social-btn {
+    width: 34px; height: 34px; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 0.75rem;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── ANIMATE ON SCROLL ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 0; margin-bottom: 3rem; border-bottom: 1px solid var(--border); }
+  .tab-btn {
+    background: transparent; border: none; border-bottom: 2px solid transparent;
+    color: var(--muted); padding: 0.85rem 1.5rem; cursor: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: all 0.2s; margin-bottom: -1px;
+  }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .tab-btn:hover { color: var(--white); }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero { padding: 0 1.5rem 5rem; }
+    .hero-stats { right: 1.5rem; bottom: 2rem; gap: 1.5rem; }
+    .hero-car { width: 90%; right: -10%; opacity: 0.4; }
+    .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .filter-section { padding: 2rem 1.5rem; }
+    .cars-section { padding: 3rem 1.5rem; }
+    .cta-section { padding: 5rem 1.5rem; }
+    footer { padding: 2rem 1.5rem; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+    .form-row { grid-template-columns: 1fr; }
+    .cars-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo">
+    <div class="logo-icon">PR</div>
+    <div class="logo-text">
+      <div class="brand">PrimeRide</div>
+      <div class="tagline">Nigeria</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#inventory">Inventory</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book a Test Drive</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <!-- Inline SVG car silhouette -->
+  <div class="hero-car">
+    <svg viewBox="0 0 900 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Luxury sedan silhouette -->
+      <defs>
+        <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#7a5f1a" stop-opacity="0.6"/>
+        </linearGradient>
+        <linearGradient id="glassGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#aad4f0" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#2a4a6a" stop-opacity="0.2"/>
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- Shadow -->
+      <ellipse cx="450" cy="370" rx="380" ry="22" fill="rgba(0,0,0,0.5)"/>
+      <!-- Body -->
+      <path d="M80 280 Q100 240 160 220 L280 160 Q340 130 440 125 Q560 120 640 140 L760 200 Q820 220 840 260 L860 290 Q870 310 855 320 L800 325 Q790 290 750 280 Q720 270 700 280 L250 280 Q230 270 200 280 Q170 290 160 320 L80 320 Q60 315 65 300 Z" fill="url(#bodyGrad)" filter="url(#glow)"/>
+      <!-- Roof -->
+      <path d="M280 160 Q340 130 440 125 Q560 120 640 140 L760 200 L680 200 Q640 180 560 170 Q480 160 400 165 Q330 170 280 190 Z" fill="#E8C96A" opacity="0.8"/>
+      <!-- Windows -->
+      <path d="M295 190 Q330 165 420 160 L420 195 Q370 195 310 200 Z" fill="url(#glassGrad)" stroke="#C9A84C" stroke-width="1" opacity="0.9"/>
+      <path d="M430 158 L560 160 Q620 165 660 185 L620 200 Q560 185 430 190 Z" fill="url(#glassGrad)" stroke="#C9A84C" stroke-width="1" opacity="0.9"/>
+      <path d="M670 190 L740 208 L700 212 L660 198 Z" fill="url(#glassGrad)" stroke="#C9A84C" stroke-width="1" opacity="0.7"/>
+      <!-- Wheels -->
+      <circle cx="200" cy="310" r="55" fill="#111" stroke="#C9A84C" stroke-width="2"/>
+      <circle cx="200" cy="310" r="35" fill="#1a1a1a" stroke="#888" stroke-width="1"/>
+      <circle cx="200" cy="310" r="16" fill="#C9A84C" opacity="0.6"/>
+      <!-- Wheel spokes -->
+      <line x1="200" y1="275" x2="200" y2="345" stroke="#666" stroke-width="2"/>
+      <line x1="165" y1="310" x2="235" y2="310" stroke="#666" stroke-width="2"/>
+      <line x1="176" y1="286" x2="224" y2="334" stroke="#666" stroke-width="2"/>
+      <line x1="176" y1="334" x2="224" y2="286" stroke="#666" stroke-width="2"/>
+
+      <circle cx="690" cy="310" r="55" fill="#111" stroke="#C9A84C" stroke-width="2"/>
+      <circle cx="690" cy="310" r="35" fill="#1a1a1a" stroke="#888" stroke-width="1"/>
+      <circle cx="690" cy="310" r="16" fill="#C9A84C" opacity="0.6"/>
+      <line x1="690" y1="275" x2="690" y2="345" stroke="#666" stroke-width="2"/>
+      <line x1="655" y1="310" x2="725" y2="310" stroke="#666" stroke-width="2"/>
+      <line x1="666" y1="286" x2="714" y2="334" stroke="#666" stroke-width="2"/>
+      <line x1="666" y1="334" x2="714" y2="286" stroke="#666" stroke-width="2"/>
+      <!-- Headlight -->
+      <path d="M840 260 L860 270 L858 290 L838 285 Z" fill="#fffbe0" opacity="0.9"/>
+      <!-- Taillight -->
+      <rect x="78" y="260" width="6" height="40" rx="2" fill="#C0392B" opacity="0.9"/>
+      <!-- Door lines -->
+      <line x1="430" y1="195" x2="440" y2="285" stroke="#a07828" stroke-width="1.5" opacity="0.6"/>
+      <line x1="620" y1="200" x2="630" y2="280" stroke="#a07828" stroke-width="1.5" opacity="0.6"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Premium Automobiles</div>
+    <h1>Drive Your <em>Dreams</em><br>in Nigeria</h1>
+    <p class="hero-sub">Experience the finest selection of new and pre-owned vehicles. Unmatched quality, transparent pricing, and world-class service — right here in Nigeria.</p>
+    <div class="hero-actions">
+      <a href="#inventory" class="btn-primary">Browse Inventory</a>
+      <a href="#contact" class="btn-ghost">Book Test Drive</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num" data-count="500">0</span>
+      <span class="stat-label">Cars Available</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" data-count="12">0</span>
+      <span class="stat-label">Years in Business</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" data-count="8000">0</span>
+      <span class="stat-label">Happy Customers</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Toyota</span>
+    <span class="marquee-item">Mercedes-Benz</span>
+    <span class="marquee-item">BMW</span>
+    <span class="marquee-item">Lexus</span>
+    <span class="marquee-item">Land Rover</span>
+    <span class="marquee-item">Honda</span>
+    <span class="marquee-item">Hyundai</span>
+    <span class="marquee-item">Kia</span>
+    <span class="marquee-item">Ford</span>
+    <span class="marquee-item">Volkswagen</span>
+    <span class="marquee-item">Porsche</span>
+    <span class="marquee-item">Audi</span>
+    <!-- duplicate for infinite -->
+    <span class="marquee-item">Toyota</span>
+    <span class="marquee-item">Mercedes-Benz</span>
+    <span class="marquee-item">BMW</span>
+    <span class="marquee-item">Lexus</span>
+    <span class="marquee-item">Land Rover</span>
+    <span class="marquee-item">Honda</span>
+    <span class="marquee-item">Hyundai</span>
+    <span class="marquee-item">Kia</span>
+    <span class="marquee-item">Ford</span>
+    <span class="marquee-item">Volkswagen</span>
+    <span class="marquee-item">Porsche</span>
+    <span class="marquee-item">Audi</span>
+  </div>
+</div>
+
+<!-- FILTER -->
+<div class="filter-section" id="inventory">
+  <div class="filter-row">
+    <div class="filter-group">
+      <label>Make</label>
+      <select id="filterMake">
+        <option value="">All Makes</option>
+        <option>Toyota</option>
+        <option>Mercedes-Benz</option>
+        <option>BMW</option>
+        <option>Lexus</option>
+        <option>Land Rover</option>
+        <option>Honda</option>
+        <option>Hyundai</option>
+        <option>Kia</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Type</label>
+      <select id="filterType">
+        <option value="">All Types</option>
+        <option>SUV</option>
+        <option>Sedan</option>
+        <option>Pickup</option>
+        <option>Coupe</option>
+        <option>Hatchback</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Condition</label>
+      <select id="filterCondition">
+        <option value="">All Conditions</option>
+        <option>Brand New</option>
+        <option>Foreign Used</option>
+        <option>Nigerian Used</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Max Price (₦)</label>
+      <select id="filterPrice">
+        <option value="">Any Price</option>
+        <option value="5000000">Under ₦5M</option>
+        <option value="10000000">Under ₦10M</option>
+        <option value="20000000">Under ₦20M</option>
+        <option value="50000000">Under ₦50M</option>
+      </select>
+    </div>
+    <button class="filter-btn" onclick="filterCars()">Search Vehicles</button>
+  </div>
+</div>
+
+<!-- INVENTORY -->
+<section class="cars-section">
+  <div class="cars-header">
+    <div>
+      <div class="section-label">Our Fleet</div>
+      <h2 class="section-title">Featured <em>Inventory</em></h2>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('all', this)">All</button>
+      <button class="tab-btn" onclick="switchTab('new', this)">Brand New</button>
+      <button class="tab-btn" onclick="switchTab('foreign', this)">Foreign Used</button>
+      <button class="tab-btn" onclick="switchTab('local', this)">Nigerian Used</button>
+    </div>
+  </div>
+
+  <div class="cars-grid" id="carsGrid">
+    <!-- Cards injected by JS -->
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why-section" id="why">
+  <div class="section-label">Our Promise</div>
+  <h2 class="section-title">Why Choose <em>PrimeRide?</em></h2>
+  <div class="why-grid">
+    <div class="why-features">
+      <div class="feature-item reveal">
+        <div class="feature-icon">🛡️</div>
+        <div class="feature-text">
+          <h4>Certified Quality</h4>
+          <p>Every vehicle undergoes a rigorous 120-point inspection by our certified engineers before it enters our showroom.</p>
+        </div>
+      </div>
+      <div class="feature-item reveal reveal-delay-1">
+        <div class="feature-icon">💳</div>
+        <div class="feature-text">
+          <h4>Flexible Financing</h4>
+          <p>Drive today, pay at your pace. We partner with leading Nigerian banks to offer competitive auto loan rates.</p>
+        </div>
+      </div>
+      <div class="feature-item reveal reveal-delay-2">
+        <div class="feature-icon">🔧</div>
+        <div class="feature-text">
+          <h4>After-Sale Service</h4>
+          <p>Our state-of-the-art service centre in Lagos handles all maintenance, warranty claims, and spare parts procurement.</p>
+        </div>
+      </div>
+      <div class="feature-item reveal reveal-delay-3">
+        <div class="feature-icon">📦</div>
+        <div class="feature-text">
+          <h4>Nationwide Delivery</h4>
+          <p>We deliver to Abuja, Port Harcourt, Kano, and across Nigeria — insured, tracked, and on time.</p>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <div class="why-bg-circle"></div>
+      <div class="why-bg-circle"></div>
+      <div class="why-center-text">
+        <span class="big-num">12</span>
+        <p>Years of Trust &amp; Excellence<br>in Nigerian Auto Sales</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="section-label">Client Stories</div>
+  <h2 class="section-title">What Our <em>Customers Say</em></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial reveal">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-quote">"</div>
+      <p>I bought my Toyota Land Cruiser from PrimeRide and the experience was seamless. No hidden charges, transparent pricing, and the car was delivered to my house in Abuja. Absolutely recommend!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AO</div>
+        <div class="author-info">
+          <div class="name">Adebayo Okonkwo</div>
+          <div class="role">Business Executive, Abuja</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial reveal reveal-delay-1">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-quote">"</div>
+      <p>PrimeRide helped me get a car loan with GTBank in just 3 days. The team was professional throughout. My new Mercedes C-Class is stunning — couldn't be happier.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">FI</div>
+        <div class="author-info">
+          <div class="name">Fatima Ismaila</div>
+          <div class="role">Medical Doctor, Lagos</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial reveal reveal-delay-2">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-quote">"</div>
+      <p>Best car dealership in Nigeria, period. I've bought three cars from them over the years. Their after-sale service centre in Lekki is world-class. They are the real deal.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">CE</div>
+        <div class="author-info">
+          <div class="name">Chukwuemeka Eze</div>
+          <div class="role">Entrepreneur, Port Harcourt</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-label" style="justify-content:center;">Get Started</div>
+  <h2 class="section-title" style="text-align:center;">Ready to Find Your<br><em>Perfect Ride?</em></h2>
+  <p>Visit our showroom in Victoria Island, Lagos or browse our full inventory online. Our auto experts are ready to help you find the car that fits your lifestyle and budget.</p>
+  <div class="cta-actions">
+    <a href="#inventory" class="btn-primary">Browse All Cars</a>
+    <a href="#contact" class="btn-ghost">Speak to an Expert</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-label">Get in Touch</div>
+  <h2 class="section-title">Visit Our <em>Showroom</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <h4>Address</h4>
+        <p>42 Ozumba Mbadiwe Avenue,<br>Victoria Island, Lagos, Nigeria</p>
+      </div>
+      <div class="contact-item">
+        <h4>Phone & WhatsApp</h4>
+        <a href="tel:+2348012345678">+234 801 234 5678</a>
+        <a href="tel:+2347098765432">+234 709 876 5432</a>
+      </div>
+      <div class="contact-item">
+        <h4>Email</h4>
+        <a href="mailto:sales@primeridenigeria.com">sales@primeridenigeria.com</a>
+        <a href="mailto:support@primeridenigeria.com">support@primeridenigeria.com</a>
+      </div>
+      <div class="contact-item">
+        <h4>Showroom Hours</h4>
+        <p>Monday – Friday: 8:00 AM – 6:00 PM<br>Saturday: 9:00 AM – 4:00 PM<br>Sunday: By Appointment</p>
+      </div>
+      <div class="contact-item">
+        <h4>Branch Locations</h4>
+        <p>Lagos (HQ) · Abuja · Port Harcourt</p>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <input type="text" placeholder="Full Name" required>
+        <input type="tel" placeholder="Phone Number" required>
+      </div>
+      <input type="email" placeholder="Email Address">
+      <select>
+        <option value="" disabled selected>I'm interested in...</option>
+        <option>Buying a Car</option>
+        <option>Test Drive</option>
+        <option>Car Financing</option>
+        <option>Selling My Car</option>
+        <option>Service & Maintenance</option>
+        <option>General Inquiry</option>
+      </select>
+      <textarea rows="4" placeholder="Tell us more about what you're looking for..."></textarea>
+      <button type="submit" class="submit-btn">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="logo" style="margin-bottom:0.8rem;">
+        <div class="logo-icon">PR</div>
+        <div class="logo-text">
+          <div class="brand" style="color:var(--white)">PrimeRide</div>
+          <div class="tagline">Nigeria</div>
+        </div>
+      </div>
+      <p class="footer-copy">© 2025 PrimeRide Nigeria Ltd. RC No. 1234567. All rights reserved.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Sitemap</a>
+      <a href="#inventory">Inventory</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-social">
+      <a href="#" class="social-btn" title="Instagram">IG</a>
+      <a href="#" class="social-btn" title="Facebook">FB</a>
+      <a href="#" class="social-btn" title="Twitter/X">𝕏</a>
+      <a href="https://wa.me/2348012345678" class="social-btn" title="WhatsApp">WA</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = -100, my = -100, rx = -100, ry = -100;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function animCursor() {
+  cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+  rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+  ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+  requestAnimationFrame(animCursor);
+})();
+
+// ── NAVBAR SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── COUNT UP ──
+function countUp(el, target) {
+  let count = 0;
+  const step = target / 60;
+  const timer = setInterval(() => {
+    count = Math.min(count + step, target);
+    el.textContent = Math.floor(count).toLocaleString() + (target >= 100 ? '+' : '');
+    if (count >= target) clearInterval(timer);
+  }, 25);
+}
+const heroObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('[data-count]').forEach(el => {
+        countUp(el, parseInt(el.dataset.count));
+      });
+      heroObserver.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+heroObserver.observe(document.querySelector('.hero-stats'));
+
+// ── REVEAL ON SCROLL ──
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ── CAR DATA ──
+const cars = [
+  { id:1, make:'Toyota', model:'Land Cruiser Prado', year:2023, type:'SUV', condition:'Brand New', badge:'new', price:65000000, fuel:'Petrol', trans:'Automatic', km:'0 km', color:'Pearl White' },
+  { id:2, make:'Mercedes-Benz', model:'C300 AMG Line', year:2022, type:'Sedan', condition:'Foreign Used', badge:'hot', price:48000000, fuel:'Petrol', trans:'Automatic', km:'18,000 km', color:'Obsidian Black' },
+  { id:3, make:'Lexus', model:'LX 600 Ultra Luxury', year:2023, type:'SUV', condition:'Brand New', badge:'new', price:125000000, fuel:'Petrol', trans:'Automatic', km:'0 km', color:'Sonic Titanium' },
+  { id:4, make:'BMW', model:'X5 xDrive40i', year:2021, type:'SUV', condition:'Foreign Used', badge:'certified', price:38000000, fuel:'Petrol', trans:'Automatic', km:'31,000 km', color:'Alpine White' },
+  { id:5, make:'Honda', model:'Accord Sport', year:2022, type:'Sedan', condition:'Foreign Used', badge:'', price:14500000, fuel:'Petrol', trans:'Automatic', km:'22,000 km', color:'Lunar Silver' },
+  { id:6, make:'Toyota', model:'Corolla Cross', year:2023, type:'SUV', condition:'Brand New', badge:'new', price:18500000, fuel:'Hybrid', trans:'CVT', km:'0 km', color:'Emotional Red' },
+  { id:7, make:'Hyundai', model:'Tucson N-Line', year:2022, type:'SUV', condition:'Foreign Used', badge:'', price:16000000, fuel:'Petrol', trans:'Automatic', km:'14,500 km', color:'Amazon Gray' },
+  { id:8, make:'Land Rover', model:'Range Rover Sport', year:2021, type:'SUV', condition:'Foreign Used', badge:'hot', price:72000000, fuel:'Diesel', trans:'Automatic', km:'27,000 km', color:'Firenze Red' },
+  { id:9, make:'Toyota', model:'Hilux GR-S', year:2023, type:'Pickup', condition:'Brand New', badge:'new', price:35000000, fuel:'Diesel', trans:'Automatic', km:'0 km', color:'Super White' },
+  { id:10, make:'Kia', model:'Sportage AWD', year:2022, type:'SUV', condition:'Foreign Used', badge:'certified', price:15800000, fuel:'Petrol', trans:'Automatic', km:'12,000 km', color:'Snow White Pearl' },
+  { id:11, make:'Mercedes-Benz', model:'GLE 450 4MATIC', year:2023, type:'SUV', condition:'Brand New', badge:'new', price:98000000, fuel:'Petrol', trans:'Automatic', km:'0 km', color:'Designo Selenite Grey' },
+  { id:12, make:'Honda', model:'CR-V Touring AWD', year:2021, type:'SUV', condition:'Nigerian Used', badge:'', price:9500000, fuel:'Petrol', trans:'Automatic', km:'48,000 km', color:'Platinum White Pearl' },
+];
+
+// Car SVG colours per badge type
+const carSVGs = {
+  gold: `<svg viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="200" cy="165" rx="170" ry="10" fill="rgba(0,0,0,0.4)"/>
+    <path d="M30 120 Q40 95 70 85 L120 60 Q150 50 200 48 Q260 46 300 60 L345 85 Q370 95 378 115 L382 130 Q385 140 378 145 L355 147 Q350 128 330 120 Q315 115 305 120 L100 120 Q88 115 72 120 Q56 128 52 147 L20 145 Q8 138 12 128 Z" fill="#C9A84C" opacity="0.9"/>
+    <path d="M120 60 Q150 50 200 48 Q260 46 300 60 L340 82 L285 82 Q250 70 200 68 Q155 66 125 76 Z" fill="#E8C96A" opacity="0.7"/>
+    <path d="M130 76 Q155 58 200 55 L200 82 Q165 82 138 85 Z" fill="#aad4f0" opacity="0.35" stroke="#C9A84C" stroke-width="0.5"/>
+    <path d="M210 54 L290 60 Q320 68 335 80 L295 85 Q260 72 210 78 Z" fill="#aad4f0" opacity="0.35" stroke="#C9A84C" stroke-width="0.5"/>
+    <circle cx="85" cy="135" r="28" fill="#111" stroke="#C9A84C" stroke-width="1.5"/>
+    <circle cx="85" cy="135" r="16" fill="#1a1a1a" stroke="#888" stroke-width="0.8"/>
+    <circle cx="85" cy="135" r="7" fill="#C9A84C" opacity="0.7"/>
+    <circle cx="310" cy="135" r="28" fill="#111" stroke="#C9A84C" stroke-width="1.5"/>
+    <circle cx="310" cy="135" r="16" fill="#1a1a1a" stroke="#888" stroke-width="0.8"/>
+    <circle cx="310" cy="135" r="7" fill="#C9A84C" opacity="0.7"/>
+    <rect x="376" y="110" width="5" height="22" rx="1" fill="#fffbe0" opacity="0.8"/>
+    <rect x="18" y="110" width="4" height="22" rx="1" fill="#C0392B" opacity="0.9"/>
+  </svg>`,
+  silver: `<svg viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="200" cy="165" rx="170" ry="10" fill="rgba(0,0,0,0.4)"/>
+    <path d="M30 120 Q40 95 70 85 L130 55 Q165 42 210 40 Q265 38 305 55 L350 85 Q372 97 380 118 L382 132 Q384 142 376 146 L354 148 Q348 128 328 120 Q312 114 302 120 L100 120 Q87 114 70 120 Q54 128 50 148 L18 146 Q6 138 10 128 Z" fill="#9aa" opacity="0.85"/>
+    <path d="M130 55 Q165 42 210 40 Q265 38 305 55 L342 80 L288 80 Q255 66 210 64 Q162 62 135 72 Z" fill="#bcc" opacity="0.7"/>
+    <path d="M140 74 Q168 54 210 52 L210 80 Q175 80 148 83 Z" fill="#aad4f0" opacity="0.3" stroke="#9aa" stroke-width="0.5"/>
+    <path d="M220 52 L295 58 Q324 66 340 80 L296 84 Q262 70 220 76 Z" fill="#aad4f0" opacity="0.3" stroke="#9aa" stroke-width="0.5"/>
+    <circle cx="85" cy="135" r="28" fill="#111" stroke="#888" stroke-width="1.5"/>
+    <circle cx="85" cy="135" r="16" fill="#1a1a1a" stroke="#666" stroke-width="0.8"/>
+    <circle cx="85" cy="135" r="7" fill="#888" opacity="0.7"/>
+    <circle cx="315" cy="135" r="28" fill="#111" stroke="#888" stroke-width="1.5"/>
+    <circle cx="315" cy="135" r="16" fill="#1a1a1a" stroke="#666" stroke-width="0.8"/>
+    <circle cx="315" cy="135" r="7" fill="#888" opacity="0.7"/>
+    <rect x="378" y="110" width="5" height="22" rx="1" fill="#fffbe0" opacity="0.7"/>
+    <rect x="16" y="110" width="4" height="22" rx="1" fill="#C0392B" opacity="0.9"/>
+  </svg>`,
+  red: `<svg viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="200" cy="165" rx="170" ry="10" fill="rgba(0,0,0,0.4)"/>
+    <path d="M28 118 Q38 93 68 83 L128 53 Q163 40 208 38 Q263 36 303 53 L348 83 Q370 95 378 116 L380 130 Q382 140 374 144 L352 146 Q346 126 326 118 Q310 112 300 118 L98 118 Q85 112 68 118 Q52 126 48 146 L16 144 Q4 136 8 126 Z" fill="#C0392B" opacity="0.9"/>
+    <path d="M128 53 Q163 40 208 38 Q263 36 303 53 L340 78 L286 78 Q253 64 208 62 Q160 60 133 70 Z" fill="#e74c3c" opacity="0.8"/>
+    <path d="M138 72 Q165 52 208 50 L208 78 Q173 78 146 81 Z" fill="#aad4f0" opacity="0.3" stroke="#C0392B" stroke-width="0.5"/>
+    <path d="M218 50 L293 56 Q322 64 338 78 L294 82 Q260 68 218 74 Z" fill="#aad4f0" opacity="0.3" stroke="#C0392B" stroke-width="0.5"/>
+    <circle cx="83" cy="133" r="28" fill="#111" stroke="#C0392B" stroke-width="1.5"/>
+    <circle cx="83" cy="133" r="16" fill="#1a1a1a" stroke="#888" stroke-width="0.8"/>
+    <circle cx="83" cy="133" r="7" fill="#C0392B" opacity="0.7"/>
+    <circle cx="313" cy="133" r="28" fill="#111" stroke="#C0392B" stroke-width="1.5"/>
+    <circle cx="313" cy="133" r="16" fill="#1a1a1a" stroke="#888" stroke-width="0.8"/>
+    <circle cx="313" cy="133" r="7" fill="#C0392B" opacity="0.7"/>
+    <rect x="376" y="108" width="5" height="22" rx="1" fill="#fffbe0" opacity="0.7"/>
+    <rect x="16" y="108" width="4" height="22" rx="1" fill="#e74c3c" opacity="0.9"/>
+  </svg>`,
+};
+const svgKeys = ['gold','silver','red','gold','silver','gold','red','silver','gold','red','gold','silver'];
+
+function formatPrice(p) {
+  if (p >= 1000000) return '₦' + (p/1000000).toFixed(1) + 'M';
+  return '₦' + p.toLocaleString();
+}
+
+function badgeHTML(b) {
+  if (!b) return '';
+  const map = { new:'badge-new', hot:'badge-hot', certified:'badge-certified' };
+  const label = { new:'Brand New', hot:'🔥 Hot Deal', certified:'✓ Certified' };
+  return `<span class="car-badge ${map[b]}">${label[b]}</span>`;
+}
+
+function renderCars(list) {
+  const grid = document.getElementById('carsGrid');
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;padding:4rem;text-align:center;color:var(--muted)">No vehicles match your search. <a href="#" onclick="resetFilter()" style="color:var(--gold)">Clear filters</a></div>`;
+    return;
+  }
+  grid.innerHTML = list.map((c, i) => `
+    <div class="car-card reveal" style="transition-delay:${(i%4)*0.08}s">
+      <div class="car-img">
+        ${badgeHTML(c.badge)}
+        ${carSVGs[svgKeys[i % svgKeys.length]]}
+      </div>
+      <div class="car-body">
+        <div class="car-make">${c.make} · ${c.year}</div>
+        <div class="car-name">${c.model}</div>
+        <div class="car-specs">
+          <div class="spec"><span class="spec-val">${c.fuel}</span><span class="spec-key">Fuel</span></div>
+          <div class="spec"><span class="spec-val">${c.trans}</span><span class="spec-key">Transmission</span></div>
+          <div class="spec"><span class="spec-val">${c.km}</span><span class="spec-key">Mileage</span></div>
+          <div class="spec"><span class="spec-val">${c.type}</span><span class="spec-key">Type</span></div>
+        </div>
+        <div class="car-footer">
+          <div class="car-price">
+            ${formatPrice(c.price)}
+            <small>${c.condition}</small>
+          </div>
+          <button class="card-btn" onclick="enquire('${c.make} ${c.model}')">Enquire</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  // Re-observe new reveals
+  document.querySelectorAll('.car-card.reveal').forEach(el => revealObserver.observe(el));
+}
+
+// Initial render
+renderCars(cars);
+let activeTab = 'all';
+
+function switchTab(tab, btn) {
+  activeTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+
+function filterCars() { applyFilters(); }
+
+function applyFilters() {
+  const make = document.getElementById('filterMake').value;
+  const type = document.getElementById('filterType').value;
+  const cond = document.getElementById('filterCondition').value;
+  const maxP = parseInt(document.getElementById('filterPrice').value) || Infinity;
+
+  const tabMap = { all: null, new: 'Brand New', foreign: 'Foreign Used', local: 'Nigerian Used' };
+  const tabCond = tabMap[activeTab];
+
+  const filtered = cars.filter(c =>
+    (!make || c.make === make) &&
+    (!type || c.type === type) &&
+    (!cond || c.condition === cond) &&
+    (!tabCond || c.condition === tabCond) &&
+    c.price <= maxP
+  );
+  renderCars(filtered);
+  document.getElementById('inventory').scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetFilter() {
+  document.getElementById('filterMake').value = '';
+  document.getElementById('filterType').value = '';
+  document.getElementById('filterCondition').value = '';
+  document.getElementById('filterPrice').value = '';
+  activeTab = 'all';
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', i===0));
+  renderCars(cars);
+}
+
+function enquire(model) {
+  const msg = `Hello PrimeRide! I'm interested in the ${model}. Please provide more details.`;
+  window.open(`https://wa.me/2348012345678?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.submit-btn');
+  btn.textContent = '✓ Message Sent!';
+  btn.style.background = 'var(--green)';
+  setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; }, 3000);
+}
+</script>
+</body>
+</html>
